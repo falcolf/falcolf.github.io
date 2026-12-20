@@ -57,11 +57,58 @@ const PROJECTS = [
     // }
 ];
 
+const EXPERIENCE = [
+  {
+    id: "tcs",
+    company: "Tata Consultancy Services",
+    period: "Jul 2019 - Jan 2022",
+    duration: "2.5 yrs",
+    current: false,
+    roles: [
+      {
+        title: "System Engineer",
+      },
+    ],
+  },
+  {
+    id: "tiger-analytics",
+    company: "Tiger Analytics",
+    period: "Jan 2022 - Nov 2026",
+    duration: "4 yrs 11 mos",
+    current: false,
+    roles: [
+      {
+        title: "Senior AI ML Engineer",
+        subtitle: "Senior Data Scientist",
+      },
+      {
+        title: "Data Scientist",
+      },
+      {
+        title: "Senior Analyst",
+      },
+    ],
+  },
+  {
+    id: "accenture",
+    company: "Accenture",
+    period: "Nov 2026 - Present",
+    duration: "Current",
+    current: true,
+    roles: [
+      {
+        title: "AI LLM Technology Architecture Assoc Mgr",
+      },
+    ],
+  },
+];
+
 export default function App() {
   // const roles = ["Data Scientist", "GenAI Enthusiast", "Pythoneer"];
   const roles = ["Data Science", "NLP", "Python", "Machine Learning", "GenAI", "AgenticAI"];
   const [index, setIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [expandedExp, setExpandedExp] = useState(null);
 
   useEffect(() => {
     document.title = "Parth Agarwal";
@@ -187,75 +234,146 @@ export default function App() {
         </motion.div>
       </section>
 
-      {/* Experience Timeline*/}
+      {/* Experience Timeline */}
       <section id="experience" className="max-w-6xl mx-auto px-6 py-24">
-        <h3 className="text-3xl font-bold mb-8 text-center">Career Timeline</h3>
-        <div className="relative flex justify-between items-start pt-12 pb-6">
-          <div className="absolute top-[3.5rem] left-[10%] right-[10%] h-1 bg-gray-700"></div>
+        <h3 className="text-3xl font-bold mb-14 text-center">Career Timeline</h3>
 
-          {/* Entry 1 */}
-          <div className="flex-1 text-center relative pt-12">
-            {/* Marker dot */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-gray-900"></div>
-            {/* Content */}
-            <div className="mt-1">
-              <p className="text-sm text-gray-400">Jan 2019 - Apr 2019</p>
-              <h4 className="text-xl font-semibold mt-1">Project Intern</h4>
-              <p className="text-sm text-blue-400">Tata Consultancy Services</p>
-            </div>
-          </div>
+        <div className="relative">
+          {/* Horizontal gradient line (desktop) */}
+          <div className="hidden md:block absolute top-[11px] left-[16.666%] right-[16.666%] h-[2px] bg-gradient-to-r from-blue-500/60 via-blue-400/60 to-green-400/90" />
+          {/* Vertical gradient line (mobile) */}
+          <div className="md:hidden absolute top-3 bottom-3 left-[11px] w-[2px] bg-gradient-to-b from-blue-500/60 via-blue-400/60 to-green-400/90" />
 
-          {/* Entry 2 */}
-          <div className="flex-1 text-center relative pt-12">
-            {/* Marker dot */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-gray-900"></div>
-            {/* Content */}
-            <div className="mt-1">
-              <p className="text-sm text-gray-400">Jul 2019 - Jan 2022</p>
-              <h4 className="text-xl font-semibold mt-1">System Engineer</h4>
-              <p className="text-sm text-blue-400">Tata Consultancy Services</p>
-            </div>
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 items-start">
+            {EXPERIENCE.map((item, idx) => {
+              const hasPromotions = item.roles.length > 1;
+              const isExpanded = expandedExp === item.id;
+              const currentRole = item.roles[0];
+              const previousRoles = item.roles.slice(1);
 
-          {/* Entry 3 */}
-          <div className="flex-1 text-center relative pt-12">
-            {/* Marker dot */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-gray-900"></div>
-            {/* Content */}
-            <div className="mt-1">
-              <p className="text-sm text-gray-400">Jan 2022 - Jan 2023</p>
-              <h4 className="text-xl font-semibold mt-1">Senior Analyst</h4>
-              <p className="text-sm text-blue-400">Tiger Analytics</p>
-            </div>
-          </div>
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  onMouseEnter={() => hasPromotions && setExpandedExp(item.id)}
+                  onMouseLeave={() => hasPromotions && setExpandedExp(null)}
+                  className="group relative pl-10 md:pl-0 md:pt-10 text-left md:text-center"
+                >
+                  {/* Timeline marker dot */}
+                  <div className="absolute top-0.5 left-0 md:top-0 md:left-1/2 md:-translate-x-1/2 flex items-center justify-center w-6 h-6">
+                    {item.current && (
+                      <span className="absolute w-6 h-6 rounded-full bg-green-400/40 animate-ping" />
+                    )}
+                    <span
+                      className={`relative w-3.5 h-3.5 rounded-full border-[3px] border-gray-900 ring-2 transition-transform duration-300 group-hover:scale-125 ${
+                        item.current
+                          ? "bg-green-400 ring-green-400/50"
+                          : "bg-blue-500 ring-blue-500/30 group-hover:ring-blue-400/70"
+                      }`}
+                    />
+                  </div>
 
-          {/* Entry 4 */}
-          <div className="flex-1 text-center relative pt-12">
-            {/* Marker dot */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-gray-900"></div>
-            {/* Content */}
-            <div className="mt-1">
-              <p className="text-sm text-gray-400">Jan 2023 - Jan 2025</p>
-              <h4 className="text-xl font-semibold mt-1">Data Scientist</h4>
-              <p className="text-sm text-blue-400">Tiger Analytics</p>
-            </div>
-          </div>
+                  {/* Period + duration */}
+                  <p className="text-xs font-medium tracking-wide text-gray-400">
+                    {item.period}
+                    <span className="mx-1.5 text-gray-600">·</span>
+                    <span className={item.current ? "text-green-400" : "text-gray-400"}>
+                      {item.duration}
+                    </span>
+                  </p>
 
-          {/* Entry 5 */}
-          <div className="flex-1 text-center relative pt-12">
-            {/* Marker dot */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-6 bg-green-500 rounded-full border-4 border-gray-900"></div>
-            {/* Content */}
-            <div className="mt-1">
-              <p className="text-sm text-gray-400">Jan 2025 - Present</p>
-              <h4 className="text-xl font-semibold mt-1">
-                Senior AI ML Engineer
-                <span className="block text-xs md:text-sm font-normal text-gray-400 mt-1">
-                  (Senior Data Scientist)
-                </span>
-              </h4>
-              <p className="text-sm text-green-400">Tiger Analytics</p>
-            </div>
+                  {/* Primary role */}
+                  <h4 className="text-lg font-semibold text-white mt-1.5 leading-snug transition-colors duration-200 group-hover:text-blue-50">
+                    {currentRole.title}
+                    {currentRole.subtitle && (
+                      <span className="block text-xs font-normal text-gray-400 mt-0.5">
+                        ({currentRole.subtitle})
+                      </span>
+                    )}
+                  </h4>
+
+                  {/* Company */}
+                  <p
+                    className={`text-sm font-medium mt-1 ${
+                      item.current ? "text-green-400" : "text-blue-400"
+                    }`}
+                  >
+                    {item.company}
+                  </p>
+
+                  {/* Promotions hover/tap reveal */}
+                  {hasPromotions && (
+                    <div className="mt-3 flex flex-col items-start md:items-center">
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedExp(isExpanded ? null : item.id)
+                        }
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-400 hover:text-blue-300 border-b border-dashed border-gray-600 hover:border-blue-400 pb-0.5 transition-colors cursor-pointer"
+                      >
+                        <span>
+                          Promoted {previousRoles.length}x
+                        </span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className={`h-3 w-3 transition-transform duration-200 ${
+                            isExpanded ? "rotate-180 text-blue-400" : ""
+                          }`}
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.22, ease: "easeOut" }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pt-2.5 flex flex-col items-start md:items-center gap-1 text-xs text-gray-400">
+                              <span className="text-[10px] uppercase tracking-wider text-gray-500">
+                                Earlier roles
+                              </span>
+                              <div className="flex items-center gap-1.5 flex-wrap md:justify-center">
+                                {previousRoles
+                                  .slice()
+                                  .reverse()
+                                  .map((role, rIdx) => (
+                                    <span
+                                      key={role.title}
+                                      className="inline-flex items-center gap-1.5"
+                                    >
+                                      {rIdx > 0 && (
+                                        <span className="text-blue-400/70">→</span>
+                                      )}
+                                      <span className="text-gray-300 font-medium">
+                                        {role.title}
+                                      </span>
+                                    </span>
+                                  ))}
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
