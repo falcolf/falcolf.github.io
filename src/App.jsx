@@ -1,15 +1,67 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowDownTrayIcon,
   BriefcaseIcon,
   AcademicCapIcon,
 } from "@heroicons/react/24/solid";
 
+const PROJECTS = [
+    {
+      id: "agent-analytics",
+      title: "Agent Analytics Platform",
+      shortDesc: "Multi-agent AI system that transforms hours of manual data analysis into 15-second insights for enterprise users across thousands of concurrent queries.",
+      longDesc: "A production-grade agentic architecture featuring specialized sub-agents for intent parsing, multi-source data routing, and insight generation. The system uses a supervisor orchestrator with structured message-passing and shared memory context to handle complex analytical workflows. Includes a hybrid retrieval layer that intelligently routes natural language queries across fragmented data sources, intelligent model routing for cost optimization, and comprehensive PII masking with production monitoring.",
+      impact: [
+        "Reduced stakeholder time-to-insight from hours to 15 seconds across thousands of enterprise users.",
+        "Achieved 89% output compliance on a 1000-query golden test set with continuous monitoring and automated alerting.",
+        "Reduced inference costs per query through caching layers and intelligent model routing while maintaining output quality."
+      ],
+      tags: ["Multi-Agent AI", "RAG", "LLM Orchestration", "Claude API", "Production ML"]
+    },
+    {
+      id: "persona-recommender",
+      title: "Persona Recommender Engine",
+      shortDesc: "ML clustering pipeline that segmented 500K+ devices into behavioral personas, driving 12% improvement in upgrade campaign precision via data-driven personalization.",
+      longDesc: "K-Means clustering system applied to engineered device telemetry features (CPU utilization, memory patterns, workload fingerprints, hardware config). Features LLM-enhanced persona interpretability, transforming raw clusters into natural language business insights. Includes a production retraining pipeline with monthly cadence, centroid stability validation, and automated drift detection (10% threshold) for capturing emerging user behaviors.",
+      impact: [
+        "Increased upgrade recommendation precision by 12% (A/B tested) by mapping hardware bottleneck profiles to specific SKU recommendations.",
+        "Built production retraining pipeline detecting 10%+ cluster distribution shifts, enabling rapid response to seasonal trends.",
+        "Created interactive dashboards visualizing persona composition, user migrations, and behavior shifts over time."
+      ],
+      tags: ["K-Means Clustering", "ML Systems", "LLM Integration", "Recommendation Engine"]
+    },
+    {
+      id: "logistics-optimizer",
+      title: "Supply Chain Optimizer",
+      shortDesc: "Mixed-Integer Linear Programming solver that slashed international shipping costs by 10-15% while optimizing across 160,000+ multi-modal carrier lane combinations.",
+      longDesc: "MILP model optimization tool to balance cost, lead times, and service levels. Features a sophisticated multi-modal network pipeline in Pandas handling heterogeneous carrier bids (ocean, rail, drayage) with rate standardization. Includes Pareto frontier and sensitivity analysis enabling executives to quantify exact cost-per-day tradeoffs for faster transit times.",
+      impact: [
+        "Achieved 10-15% cost reduction against manual carrier selection baseline across international shipping lanes.",
+        "Optimized across 160,000+ candidate shipping combinations with unified coefficient matrices across 666 origin-destination pairs.",
+        "Delivered executive-grade Pareto frontier analysis quantifying precise cost-time tradeoffs for strategic decision-making."
+      ],
+      tags: ["Operations Research", "Supply Chain", "Mathematical Modeling", "Decision Science"]
+    },
+    // {
+    //   id: "bug-prevention-ai",
+    //   title: "Bug Prevention Suite",
+    //   shortDesc: "NLP-powered defect detection system that cut bug resolution time by 75% (12 weeks → 3 weeks) while preventing production escalations through early risk flagging.",
+    //   longDesc: "AI-driven software quality platform combining hybrid NLP features (TF-IDF embeddings of bug descriptions + metadata) with escalation risk prediction. Surfaces relevant historical bugs and resolution paths for new issues, enabling engineers to avoid redundant investigation. Defect detector flags high-risk tickets based on description patterns, comment sentiment, affected user count, and metadata signals for early routing to specialized teams.",
+    //   impact: [
+    //     "Reduced mean bug resolution time by 75% (12 weeks to 3 weeks) through intelligent historical bug matching.",
+    //     "Achieved 80% retrieval precision on bug similarity detection using hybrid feature engineering.",
+    //     "Prevented catastrophic production failures by flagging escalation-prone tickets for early specialized routing."
+    //   ],
+    //   tags: ["NLP", "Text Classification", "ML Systems", "TF-IDF Embeddings", "Sentiment Analysis", "Production Quality"]
+    // }
+];
+
 export default function App() {
   // const roles = ["Data Scientist", "GenAI Enthusiast", "Pythoneer"];
-  const roles = ["Data Science", "GenAI and NLP", "Python", "Machine Learning"];
+  const roles = ["Data Science", "NLP", "Python", "Machine Learning", "GenAI", "AgenticAI"];
   const [index, setIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     document.title = "Parth Agarwal";
@@ -17,6 +69,29 @@ export default function App() {
       setIndex((prev) => (prev + 1) % roles.length);
     }, 2000);
     return () => clearInterval(interval);
+  }, []);
+
+  // Handle body scroll locking
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [selectedProject]);
+
+  // Handle ESC key press to close modal
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   return (
@@ -53,14 +128,15 @@ export default function App() {
             <span className="text-green-400">insights and business wins</span>.
           </h2>
           <p className="text-gray-300 text-lg">
-            6 years in Data Science | Proven expertise in{" "}
+            {/* 7 years in Data Science | Proven expertise in{" "} */}
+            Proven expertise in{" "}
             <span className="font-semibold text-white">{roles[index]}</span>
           </p>
 
           {/* Buttons */}
           <div className="flex gap-4">
             <a
-              href="https://drive.google.com/file/d/1s7TA31BZHV3Z9DgNTHnhEmshWi8DIJ9Q/view?usp=sharing"
+              href="https://drive.google.com/file/d/1ZvYJWma5hWgQzT45VW_ebVp11BFW5ZLg/view?usp=share_link"
               target="_blank"
               className="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition"
             >
@@ -79,7 +155,7 @@ export default function App() {
           {/* Quick Stats */}
           <div className="grid grid-cols-3 gap-6 pt-8">
             <div className="text-center">
-              <p className="text-2xl font-bold">6+</p>
+              <p className="text-2xl font-bold">7+</p>
               <p className="text-gray-400 text-sm">Years of Experience</p>
             </div>
             <div className="text-center">
@@ -103,9 +179,9 @@ export default function App() {
           <div className="relative w-72 h-72 md:w-96 md:h-96">
             <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-green-400 rounded-full animate-pulse blur-2xl opacity-30"></div>
             <img
-              src="/img/profile_pic.png"
+              src="/img/profile_pic.jpg"
               alt="Parth Agarwal"
-              className="relative w-full h-full rounded-full object-cover border-4 border-blue-400 shadow-2xl"
+              className="relative w-full h-full rounded-full object-cover object-[50%_25%] border-4 border-blue-400 shadow-2xl"
             />
           </div>
         </motion.div>
@@ -115,7 +191,7 @@ export default function App() {
       <section id="experience" className="max-w-6xl mx-auto px-6 py-24">
         <h3 className="text-3xl font-bold mb-8 text-center">Career Timeline</h3>
         <div className="relative flex justify-between items-start pt-12 pb-6">
-          <div className="absolute top-[3.5rem] left-0 right-0 h-1 bg-gray-700"></div>
+          <div className="absolute top-[3.5rem] left-[10%] right-[10%] h-1 bg-gray-700"></div>
 
           {/* Entry 1 */}
           <div className="flex-1 text-center relative pt-12">
@@ -173,7 +249,10 @@ export default function App() {
             <div className="mt-1">
               <p className="text-sm text-gray-400">Jan 2025 - Present</p>
               <h4 className="text-xl font-semibold mt-1">
-                Senior Data Scientist
+                Senior AI ML Engineer
+                <span className="block text-xs md:text-sm font-normal text-gray-400 mt-1">
+                  (Senior Data Scientist)
+                </span>
               </h4>
               <p className="text-sm text-green-400">Tiger Analytics</p>
             </div>
@@ -187,161 +266,40 @@ export default function App() {
           Featured Projects
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Project: Data Genie */}
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
-            <h4 className="text-xl font-semibold text-green-400 mb-2">
-              Data Genie
-            </h4>
-            <p className="text-gray-400 text-sm mb-4">
-              Agentic AI based context-aware chatbot powered via Claude Models
-              to help users dig into data deeper and faster providing insights.
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="bg-gray-700 px-2 py-1 rounded-full">GenAI</span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Agentic AI
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">RAG</span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Streamlit
-              </span>
-            </div>
-            {/* <a
-              href="#"
-              className="mt-4 inline-block text-sm text-blue-300 hover:underline"
+          {PROJECTS.map((project) => (
+            <div
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between"
             >
-              View Project →
-            </a> */}
-          </div>
-
-          {/* Project: Device Vista */}
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
-            <h4 className="text-xl font-semibold text-green-400 mb-2">
-              DeviceVista
-            </h4>
-            <p className="text-gray-400 text-sm mb-4">
-              An AI-driven analytics tool that segments device users and delivers personalized recommendations.
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Segmentation
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">LLMs</span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Statistics
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">Python</span>
+              <div>
+                <h4 className="text-xl font-semibold text-green-400 mb-2">
+                  {project.title}
+                </h4>
+                <p className="text-gray-400 text-sm mb-4">
+                  {project.shortDesc}
+                </p>
+              </div>
+              <div className="mt-4">
+                <div className="flex flex-wrap gap-2 text-xs mb-4">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="bg-gray-700 px-2 py-1 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedProject(project);
+                  }}
+                  className="text-sm font-semibold text-blue-400 hover:text-blue-300 transition flex items-center gap-1 cursor-pointer"
+                >
+                  See details <span className="text-xs">→</span>
+                </button>
+              </div>
             </div>
-            {/* <a
-              href="#"
-              className="mt-4 inline-block text-sm text-blue-300 hover:underline"
-            >
-              View Project →
-            </a> */}
-          </div>
-
-          {/* Project: BugLink */}
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
-            <h4 className="text-xl font-semibold text-green-400 mb-2">
-              Bug Link
-            </h4>
-            <p className="text-gray-400 text-sm mb-4">
-              AI-powered tool that identifies similar bugs and helps engineers resolve bugs faster decreasing resolution time.
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="bg-gray-700 px-2 py-1 rounded-full">NLP</span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">Python</span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">DevOps</span>
-            </div>
-            {/* <a
-              href="#"
-              className="mt-4 inline-block text-sm text-blue-300 hover:underline"
-            >
-              View Project →
-            </a> */}
-          </div>
-
-          {/* Project: CarrierIQ */}
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
-            <h4 className="text-xl font-semibold text-green-400 mb-2">
-              CarrierIQ
-            </h4>
-            <p className="text-gray-400 text-sm mb-4">
-              Gurobi-powered system that determines the best carrier mix for multimodal freight networks.
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Optimization
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Machine Learning
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">Python</span>
-            </div>
-            {/* <a
-              href="#"
-              className="mt-4 inline-block text-sm text-blue-300 hover:underline"
-            >
-              View Project →
-            </a> */}
-          </div>
-
-          {/* Project: Stegancryption */}
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
-            <h4 className="text-xl font-semibold text-green-400 mb-2">
-              Stegancryption
-            </h4>
-            <p className="text-gray-400 text-sm mb-4">
-              Platform to transfer information securely using a combination of
-              Cryptography, Steganography and Facial Recognition.
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Python
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Computer Vision
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Encryption
-              </span>
-            </div>
-            {/* <a
-              href="#"
-              className="mt-4 inline-block text-sm text-blue-300 hover:underline"
-            >
-              View Project →
-            </a> */}
-          </div>
-
-          {/* Project: LogoSense */}
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
-            <h4 className="text-xl font-semibold text-green-400 mb-2">
-              LogoSense
-            </h4>
-            <p className="text-gray-400 text-sm mb-4">
-              OpenCV-based tool that detects brand logos in video frames and computes visual exposure metrics.
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Python
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                Computer Vision
-              </span>
-              <span className="bg-gray-700 px-2 py-1 rounded-full">
-                YOLO
-              </span>
-            </div>
-            {/* <a
-              href="#"
-              className="mt-4 inline-block text-sm text-blue-300 hover:underline"
-            >
-              View Project →
-            </a> */}
-          </div>
-
-
+          ))}
         </div>
       </section>
 
@@ -445,6 +403,107 @@ export default function App() {
           </a>
         </div>
       </section>
+
+      {/* Project Detail Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            />
+
+            {/* Modal Container */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", duration: 0.4 }}
+              className="relative w-full max-w-xl bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[85vh]"
+            >
+              {/* Decorative gradient top border */}
+              <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 to-green-400" />
+
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-4 right-4 text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 p-2 rounded-full transition-colors duration-200 z-20 cursor-pointer"
+                aria-label="Close modal"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </button>
+
+              {/* Content area */}
+              <div className="p-6 md:p-8 overflow-y-auto space-y-6">
+                <div>
+                  <h4 className="text-2xl md:text-3xl font-bold text-white pr-8">
+                    {selectedProject.title}
+                  </h4>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {selectedProject.tags.map((tag) => (
+                      <span key={tag} className="bg-gray-800 text-blue-400 border border-blue-900/50 px-2.5 py-1 rounded-full text-xs font-medium">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h5 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">
+                      Overview
+                    </h5>
+                    <p className="text-gray-300 leading-relaxed text-sm md:text-base">
+                      {selectedProject.longDesc}
+                    </p>
+                  </div>
+
+                  {selectedProject.impact && selectedProject.impact.length > 0 && (
+                    <div>
+                      <h5 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">
+                        Key Achievements & Impact
+                      </h5>
+                      <ul className="space-y-2">
+                        {selectedProject.impact.map((point, idx) => (
+                          <li key={idx} className="flex items-start text-sm text-gray-300">
+                            <span className="text-green-400 mr-2 flex-shrink-0 mt-0.5">•</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-6 bg-gray-950 border-t border-gray-800 flex justify-end">
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="px-5 py-2 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl text-sm transition-colors duration-200 cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       <footer className="bg-black/50 text-gray-400 py-6 text-center text-sm">
         © {new Date().getFullYear()} Parth Agarwal
